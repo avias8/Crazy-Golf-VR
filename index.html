@@ -25,9 +25,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css?v=1.21">
+    <link rel="stylesheet" href="assets/site.css?v=1.34b">
     <link rel="preload" as="image" href="assets/img/logo-full.webp" type="image/webp">
-    <script src="assets/site.js?v=1.21" defer></script>
+    <link rel="preload" as="image" href="assets/img/hero-poster.jpg" fetchpriority="high">
+    <script src="assets/site.js?v=1.34b" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -41,6 +42,17 @@
         "genre": ["Sports", "Mini golf", "Party"],
         "playMode": ["SinglePlayer", "MultiPlayer", "CoOp"],
         "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4 },
+        "softwareVersion": "1.34",
+        "operatingSystem": "Meta Horizon OS",
+        "trailer": {
+            "@type": "VideoObject",
+            "name": "Crazy Golf VR trailer",
+            "description": "Mini golf with no turns: race the clock across wild courses, solo, in co-op or in Versus.",
+            "thumbnailUrl": "https://crazygolfvr.com/assets/img/trailer-poster.jpg",
+            "contentUrl": "https://crazygolfvr.com/assets/video/trailer.mp4",
+            "uploadDate": "2026-11-05",
+            "duration": "PT1M56S"
+        },
         "sameAs": ["https://www.meta.com/en-gb/experiences/crazy-golf-vr/7242557155836637/"]
     }
     </script>
@@ -232,6 +244,7 @@
                         <p>A forest expedition along the river. Ring the gongs to lower the drawbridges, with pterodactyls circling overhead.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>River crossings</li><li>Gong drawbridges</li><li>Pterodactyls</li></ul>
                         <span class="chip">Par 18</span>
+                        <a class="showcase__more" href="courses/mistwood-meadows.html">Course guide →</a>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-mountain" role="tabpanel" aria-labelledby="tab-mountain" data-course="mountain">
@@ -246,6 +259,7 @@
                         <p>Sunny boulder fields high above the lake, launch pads that fling you across the valley, and a very large dinosaur on the fairway.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>Giant stegosaurus</li><li>Launch pads</li><li>Bumpers</li></ul>
                         <span class="chip">Par 30</span>
+                        <a class="showcase__more" href="courses/gongwatch-highlands.html">Course guide →</a>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-canyon" role="tabpanel" aria-labelledby="tab-canyon" data-course="canyon">
@@ -259,7 +273,8 @@
                         <h3 class="showcase__name">Sunscar Canyon</h3>
                         <p>Race through the red sandstone, under the great arch, past the cliff dwellings and down to the oasis.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>Sandstone arch</li><li>Cliff dwellings</li><li>Desert oasis</li></ul>
-                        <span class="chip">Par 21</span>
+                        <span class="chip">Par 22</span>
+                        <a class="showcase__more" href="courses/sunscar-canyon.html">Course guide →</a>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-crystal" role="tabpanel" aria-labelledby="tab-crystal" data-course="crystal">
@@ -274,6 +289,7 @@
                         <p>Five halls deep underground, lit by giant crystals hanging from the roof. The fairway runs along a stone causeway over deep chasms.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>Five crystal halls</li><li>Chasm causeway</li><li>Amber bank shot</li></ul>
                         <span class="chip">Par 26</span>
+                        <a class="showcase__more" href="courses/crystal-cavern.html">Course guide →</a>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-volcano" role="tabpanel" aria-labelledby="tab-volcano" data-course="volcano">
@@ -288,6 +304,7 @@
                         <p>Rivers of lava pour down the volcano and burst from the slopes, while a smoke plume lit by lightning and lava towers over the summit. Shoot the gongs with your plunger to drop the drawbridges, with pterodactyls circling overhead.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>Summit smoke and lightning</li><li>Lava bursts</li><li>Gong drawbridges</li></ul>
                         <span class="chip">Updated in 1.34 · Par 38</span>
+                        <a class="showcase__more" href="courses/cinderpeak-caldera.html">Course guide →</a>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-reef" role="tabpanel" aria-labelledby="tab-reef" data-course="reef">
@@ -302,6 +319,7 @@
                         <p>A reef trail on the sea floor: past the shipwreck, through the giant shell arch and along the hyper tubes.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>Shipwreck</li><li>Shell arch</li><li>Hyper tubes</li></ul>
                         <span class="chip">Par 28</span>
+                        <a class="showcase__more" href="courses/sunken-sanctuary.html">Course guide →</a>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-temple" role="tabpanel" aria-labelledby="tab-temple" data-course="temple">
@@ -316,6 +334,7 @@
                         <p>Cherry blossoms, red torii gates and lantern-lit stone paths beneath a towering red pagoda. Mind the raptors in the gardens.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>Cherry blossoms</li><li>Torii gates</li><li>The pagoda</li></ul>
                         <span class="chip">Par 24</span>
+                        <a class="showcase__more" href="courses/jade-lantern-temple.html">Course guide →</a>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-moon" role="tabpanel" aria-labelledby="tab-moon" data-course="moon">
@@ -330,6 +349,7 @@
                         <p>Race from the launch pad across the rilles and drawbridges, ride a working cliff lift 96 m down, and finish on a green under the Earth.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>96 m cliff lift</li><li>Drawbridges</li><li>Earth overhead</li></ul>
                         <span class="chip">Par 34</span>
+                        <a class="showcase__more" href="courses/lunar-links.html">Course guide →</a>
                     </div>
                 </article>
                     </div>
