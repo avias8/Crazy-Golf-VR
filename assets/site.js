@@ -122,4 +122,33 @@
         else requestAnimationFrame(() => showcase.scrollIntoView({ block: 'center' }));
         requestAnimationFrame(() => requestAnimationFrame(() => showcase.classList.add('is-ready')));
     }
+
+    // Screenshot gallery: thumbnails open full-size shots in a dialog; arrow keys and the side buttons step through.
+    const lightbox = document.querySelector('[data-lightbox]');
+    const shots = [...document.querySelectorAll('[data-gallery]')];
+    if (lightbox && shots.length && typeof lightbox.showModal === 'function') {
+        const img = lightbox.querySelector('[data-lightbox-img]');
+        const caption = lightbox.querySelector('[data-lightbox-caption]');
+        let shown = 0;
+        const show = (index) => {
+            shown = (index + shots.length) % shots.length;
+            const shot = shots[shown];
+            img.src = shot.getAttribute('href');
+            img.alt = shot.querySelector('img').alt;
+            caption.textContent = shot.dataset.caption + ' · ' + (shown + 1) + ' / ' + shots.length;
+        };
+        shots.forEach((shot, i) => shot.addEventListener('click', (event) => {
+            event.preventDefault();
+            show(i);
+            lightbox.showModal();
+        }));
+        lightbox.querySelector('[data-lightbox-close]').addEventListener('click', () => lightbox.close());
+        lightbox.querySelector('[data-lightbox-prev]').addEventListener('click', () => show(shown - 1));
+        lightbox.querySelector('[data-lightbox-next]').addEventListener('click', () => show(shown + 1));
+        lightbox.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
+        lightbox.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') show(shown - 1);
+            if (event.key === 'ArrowRight') show(shown + 1);
+        });
+    }
 })();

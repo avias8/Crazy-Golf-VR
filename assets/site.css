@@ -791,3 +791,30 @@ a { color: inherit; }
 .update__list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
 .update__list strong { color: var(--cream); }
 @media (max-width: 720px) { .update__inner { grid-template-columns: 1fr; } }
+
+/* ---------- Trailer and screenshot gallery ---------- */
+
+.trailer { padding-bottom: 0; }
+.trailer__frame { max-width: 980px; margin-inline: auto; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; }
+.trailer__frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+.gallery__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.gallery__item { position: relative; display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-soft); background: var(--forest-900); }
+.gallery__item img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.35s ease; }
+.gallery__item:hover img, .gallery__item:focus-visible img { transform: scale(1.05); }
+.gallery__item:hover, .gallery__item:focus-visible { border-color: var(--lime); }
+.gallery__label { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream); background: linear-gradient(transparent, rgba(6, 18, 13, 0.85)); }
+@media (max-width: 960px) { .gallery__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
+.lightbox { width: min(1400px, 96vw); max-width: none; max-height: 96vh; padding: 0; border: 0; background: transparent; color: var(--cream); overflow: visible; }
+.lightbox::backdrop { background: rgba(3, 9, 6, 0.9); }
+.lightbox__figure { margin: 0; }
+.lightbox__figure img { display: block; width: 100%; max-height: 84vh; object-fit: contain; border-radius: var(--radius); background: #000; }
+.lightbox__figure figcaption { padding: 12px 4px 0; text-align: center; font-weight: 600; color: var(--muted); }
+.lightbox__close, .lightbox__nav { position: absolute; z-index: 1; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(6, 18, 13, 0.8); color: var(--cream); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.lightbox__close:hover, .lightbox__nav:hover { border-color: var(--lime); color: var(--lime); }
+.lightbox__close { top: 10px; right: 10px; }
+.lightbox__nav { top: calc(50% - 40px); }
+.lightbox__nav--prev { left: 10px; }
+.lightbox__nav--next { right: 10px; }
