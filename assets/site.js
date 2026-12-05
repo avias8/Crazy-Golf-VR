@@ -151,4 +151,20 @@
             if (event.key === 'ArrowRight') show(shown + 1);
         });
     }
+
+    // Scroll reveals: content rises in once as it enters the viewport. Skipped for reduced motion and old browsers.
+    if (!reduce.matches && 'IntersectionObserver' in window) {
+        const targets = document.querySelectorAll('.section__head, .update__inner, .trailer__frame, .steps > *, .how__hud, .showcase, .gallery__grid > li, .mode, .split__media, .split__copy, .how__copy, .extra, .comfort, .proof__grid > div, .final__inner');
+        const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-revealed');
+            seen.unobserve(entry.target);
+        }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        targets.forEach((target, i) => {
+            if (target.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave it alone
+            target.classList.add('will-reveal');
+            target.style.transitionDelay = (i % 4) * 70 + 'ms';
+            seen.observe(target);
+        });
+    }
 })();

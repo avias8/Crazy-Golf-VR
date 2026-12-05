@@ -859,3 +859,61 @@ a { color: inherit; }
     .course__facts { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) { .course__pager { grid-template-columns: 1fr; } .course__pager-item--next { text-align: left; } }
+
+/* ---------- Bolder look (2026-12-05): footage first, bigger type, full-bleed course stage ---------- */
+
+/* Hero: let the footage show. Shade only where the text sits and at the bottom edge. */
+.hero__shade {
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 62%, rgba(6, 18, 13, 0.62), rgba(6, 18, 13, 0) 75%),
+        linear-gradient(180deg, rgba(6, 18, 13, 0.5) 0%, rgba(6, 18, 13, 0) 22%, rgba(6, 18, 13, 0) 60%, rgba(6, 18, 13, 0.95) 100%);
+}
+.hero__logo { width: clamp(170px, min(24vw, 30vh), 320px); }
+.hero__title { font-size: clamp(2.1rem, min(7vw, 10vh), 6rem); line-height: 0.94; text-shadow: 0 6px 36px rgba(0, 0, 0, 0.75), 0 2px 0 rgba(0, 0, 0, 0.35); }
+.hero__lede { font-size: clamp(1.08rem, 1.4vw, 1.3rem); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9); }
+.display { font-size: clamp(2.3rem, 5.6vw, 4.8rem); line-height: 0.98; }
+.eyebrow { font-size: 0.9rem; }
+
+/* Trailer: full container width with a warm glow. */
+.trailer__frame { max-width: none; box-shadow: 0 0 0 1px var(--line), 0 40px 120px rgba(243, 154, 51, 0.16), var(--shadow); }
+
+/* Course stage: edge to edge, with the course name over the footage. */
+.courses { overflow: hidden; }
+@media (min-width: 981px) {
+    .showcase.is-live .showcase__stage { width: 100vw; margin-left: calc(50% - 50vw); }
+    .showcase.is-live .showcase__panel { display: block; position: relative; }
+    .showcase.is-live .showcase__media { aspect-ratio: auto; height: min(82vh, 56.25vw); min-height: 520px; border-radius: 0; box-shadow: none; }
+    .showcase.is-live .showcase__media::after {
+        border-radius: 0;
+        box-shadow: none;
+        background:
+            linear-gradient(90deg, rgba(6, 18, 13, 0.88) 0%, rgba(6, 18, 13, 0.55) 30%, rgba(6, 18, 13, 0) 58%),
+            linear-gradient(180deg, rgba(10, 29, 21, 0.9) 0%, rgba(6, 18, 13, 0) 14%, rgba(6, 18, 13, 0) 72%, rgba(10, 29, 21, 1) 100%);
+    }
+    .showcase.is-live .showcase__info {
+        position: absolute;
+        left: max(16px, calc(50vw - var(--container) / 2));
+        bottom: clamp(70px, 12vh, 130px);
+        width: min(520px, 42vw);
+        z-index: 1;
+    }
+    .showcase.is-live .showcase__name { font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: 0.92; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6); }
+    .showcase.is-live .showcase__info p { color: rgba(246, 240, 224, 0.92); font-size: 1.08rem; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8); }
+    .showcase.is-live .showcase__tags li { background: rgba(6, 18, 13, 0.55); backdrop-filter: blur(6px); }
+    .showcase.is-live .showcase__rail { position: relative; z-index: 2; margin-top: -46px; }
+    .showcase__tab img { opacity: 0.75; filter: saturate(0.85); }
+}
+
+/* Gallery: three across and nearly edge to edge. */
+.gallery > .container { width: min(1680px, 100% - 32px); }
+.gallery__grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gallery__label { font-size: 0.86rem; padding: 34px 16px 12px; }
+@media (max-width: 640px) { .gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
+/* Final call: show the reef, shade only the middle. */
+.final::after { background: radial-gradient(ellipse 60% 70% at center, rgba(6, 18, 13, 0.72), rgba(6, 18, 13, 0.35) 80%), linear-gradient(180deg, rgba(6, 18, 13, 0.9), rgba(6, 18, 13, 0) 18%); }
+.final .display { text-shadow: 0 6px 30px rgba(0, 0, 0, 0.7); }
+
+/* Sections rise into place as they scroll in (site.js adds .will-reveal only when motion is allowed). */
+.will-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.will-reveal.is-revealed { opacity: 1; transform: none; }

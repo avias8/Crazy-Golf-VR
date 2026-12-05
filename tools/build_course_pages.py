@@ -110,8 +110,8 @@ HEAD = """<!DOCTYPE html>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/site.css?v=1.34b">
-    <script src="../assets/site.js?v=1.34b" defer></script>
+    <link rel="stylesheet" href="../assets/site.css?v=1.34c">
+    <script src="../assets/site.js?v=1.34c" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
