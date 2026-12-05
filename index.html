@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crazy Golf VR — Race the clock. Dodge the dinos.</title>
-    <meta name="description" content="Crazy Golf VR is multiplayer mini-golf for Meta Quest. Race the clock across six wild courses — a lava volcano, a sunken reef, crystal caves — solo, in co-op, or 2v2.">
+    <meta name="description" content="Crazy Golf VR is mini golf with no turns for Meta Quest. Race the clock across eight wild courses, from a lava caldera to the Moon: solo, in co-op, or in Versus team races.">
     <link rel="canonical" href="https://crazygolfvr.com/">
     <meta name="theme-color" content="#0a1d15">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -13,21 +13,37 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Crazy Golf VR">
     <meta property="og:title" content="Crazy Golf VR — Race the clock. Dodge the dinos.">
-    <meta property="og:description" content="Multiplayer mini-golf for Meta Quest: six wild courses, one clock. Solo, co-op, or 2v2.">
+    <meta property="og:description" content="Mini golf with no turns for Meta Quest: eight wild courses, one clock. Solo, co-op, or Versus.">
     <meta property="og:url" content="https://crazygolfvr.com/">
     <meta property="og:image" content="https://crazygolfvr.com/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Crazy Golf VR — Race the clock. Dodge the dinos.">
-    <meta name="twitter:description" content="Multiplayer mini-golf for Meta Quest: six wild courses, one clock. Solo, co-op, or 2v2.">
+    <meta name="twitter:description" content="Mini golf with no turns for Meta Quest: eight wild courses, one clock. Solo, co-op, or Versus.">
     <meta name="twitter:image" content="https://crazygolfvr.com/og-image.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/site.css?v=1.21">
     <link rel="preload" as="image" href="assets/img/logo-full.webp" type="image/webp">
-    <script src="assets/site.js" defer></script>
+    <script src="assets/site.js?v=1.21" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Crazy Golf VR",
+        "url": "https://crazygolfvr.com/",
+        "image": "https://crazygolfvr.com/og-image.jpg",
+        "description": "Mini golf with no turns for Meta Quest. Race the clock across eight wild courses, solo, in co-op or in Versus team races.",
+        "gamePlatform": "Meta Quest",
+        "applicationCategory": "Game",
+        "genre": ["Sports", "Mini golf", "Party"],
+        "playMode": ["SinglePlayer", "MultiPlayer", "CoOp"],
+        "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4 },
+        "sameAs": ["https://www.meta.com/en-gb/experiences/crazy-golf-vr/7242557155836637/"]
+    }
+    </script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,8 +64,8 @@
                 <a href="#how">How it plays</a>
                 <a href="#courses">Courses</a>
                 <a href="#modes">Modes</a>
-                <a href="#dinos">Dinos</a>
-                <a href="#together">Play together</a>
+                <a href="#clubhouses">Clubhouses</a>
+                <a href="#extras">Extras</a>
                 <a href="privacy.html">Privacy Policy</a>
                 <a class="btn btn--lime btn--sm" href="https://www.meta.com/en-gb/experiences/crazy-golf-vr/7242557155836637/?require_login=true" target="_blank" rel="noopener noreferrer">Get it on Quest</a>
             </nav>
@@ -59,7 +75,7 @@
     <main id="main">
         <section class="hero" id="top">
             <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true" data-hero-video>
-                <source src="assets/video/reef-loop.mp4" type="video/mp4">
+                <source src="assets/video/hero-loop.mp4" type="video/mp4">
             </video>
             <div class="hero__shade" aria-hidden="true"></div>
             <div class="container hero__inner">
@@ -67,9 +83,23 @@
                     <source srcset="assets/img/logo-full.webp" type="image/webp">
                     <img src="assets/img/logo-full.png" alt="Crazy Golf VR — Multiplayer" width="900" height="842">
                 </picture>
-                <p class="eyebrow">VR mini-golf for Meta Quest</p>
+                <a class="news-pill news-pill--offer" href="https://www.meta.com/en-gb/experiences/crazy-golf-vr/7242557155836637/?require_login=true" target="_blank" rel="noopener noreferrer" data-offer data-from="2026-12-12" data-until="2026-12-31" hidden>
+                    <span class="news-pill__tag">Christmas Sale</span>
+                    <span>80% off, just $0.99<span class="news-pill__more"> until Dec 31</span></span>
+                    <span class="news-pill__arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="news-pill news-pill--offer" href="https://www.meta.com/en-gb/experiences/crazy-golf-vr/7242557155836637/?require_login=true" target="_blank" rel="noopener noreferrer" data-offer data-from="2026-12-07" hidden>
+                    <span class="news-pill__tag">Free trial</span>
+                    <span>Try it free<span class="news-pill__more"> on Meta Quest</span> before you buy</span>
+                    <span class="news-pill__arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="news-pill" href="#course-volcano" data-course-link="volcano">
+                    <span class="news-pill__tag">Update 1.34</span>
+                    <span>Cinderpeak erupts<span class="news-pill__more">: smoke, lightning and lava bursts</span></span>
+                    <span class="news-pill__arrow" aria-hidden="true">→</span>
+                </a>
                 <h1 class="hero__title">Race the clock.<br><span>Dodge the dinos.</span></h1>
-                <p class="hero__lede">Six hand-built courses — a lava-soaked volcano, a sunken reef, crystal caves and a desert canyon. Strokes are unlimited. The clock is not.</p>
+                <p class="hero__lede">Mini golf with no turns. Eight hand-built courses, from a misty forest and a lava caldera to a sunken reef, a cherry-blossom temple and the Moon. Strokes are unlimited. The clock is not.</p>
                 <div class="hero__actions">
                     <a class="btn btn--lime btn--lg" href="https://www.meta.com/en-gb/experiences/crazy-golf-vr/7242557155836637/?require_login=true" target="_blank" rel="noopener noreferrer">Get it on Meta Quest</a>
                     <a class="btn btn--ghost btn--lg" href="#courses">Explore the courses</a>
@@ -88,18 +118,32 @@
         <div class="ticker-wrap" aria-hidden="true">
         <div class="ticker">
             <div class="ticker__track">
-                <span>6 courses</span><i>★</i><span>1–4 players</span><i>★</i><span>2v2 team races</span><i>★</i><span>Dinosaurs</span><i>★</i><span>Plunger gun</span><i>★</i><span>World leaderboards</span><i>★</i><span>No penalties</span><i>★</i>
-                <span>6 courses</span><i>★</i><span>1–4 players</span><i>★</i><span>2v2 team races</span><i>★</i><span>Dinosaurs</span><i>★</i><span>Plunger gun</span><i>★</i><span>World leaderboards</span><i>★</i><span>No penalties</span><i>★</i>
+                <span>8 courses</span><i>★</i><span>No turns</span><i>★</i><span>1–4 racers</span><i>★</i><span>Versus 1v1 to 2v2</span><i>★</i><span>Dinosaurs</span><i>★</i><span>Plunger gun</span><i>★</i><span>World leaderboards</span><i>★</i><span>15 achievements</span><i>★</i><span>No penalties</span><i>★</i>
+                <span>8 courses</span><i>★</i><span>No turns</span><i>★</i><span>1–4 racers</span><i>★</i><span>Versus 1v1 to 2v2</span><i>★</i><span>Dinosaurs</span><i>★</i><span>Plunger gun</span><i>★</i><span>World leaderboards</span><i>★</i><span>15 achievements</span><i>★</i><span>No penalties</span><i>★</i>
             </div>
         </div>
         </div>
+
+        <section class="update" id="update" aria-labelledby="update-title">
+            <div class="container update__inner">
+                <div class="update__head">
+                    <p class="eyebrow">Out now</p>
+                    <h2 class="update__title" id="update-title">Update 1.34</h2>
+                </div>
+                <ul class="update__list">
+                    <li><strong>Cinderpeak erupts.</strong> A towering smoke plume over the caldera, lit from inside by lightning and lava, with fresh lava bursts down the slopes.</li>
+                    <li><strong>Smoother everywhere.</strong> Steadier frame rates on most courses.</li>
+                    <li><strong>Cityscape Greens fixes.</strong> Cleaner city buildings around the rooftop clubhouse.</li>
+                </ul>
+            </div>
+        </section>
 
         <section class="section how" id="how">
             <div class="container how__grid">
                 <div class="how__copy">
                     <p class="eyebrow">How it plays</p>
-                    <h2 class="display">Every hole is a race</h2>
-                    <p class="lede">Forget the scorecard. In Crazy Golf VR your time is the score — take as many shots as you need, just sink it fast.</p>
+                    <h2 class="display">Every course is a race</h2>
+                    <p class="lede">Forget the scorecard. In Crazy Golf VR your time is the score: take as many shots as you need, just reach the hole fast.</p>
                     <ol class="steps">
                         <li>
                             <span class="steps__num">01</span>
@@ -112,7 +156,7 @@
                             <span class="steps__num">02</span>
                             <div>
                                 <h3>Chase it down</h3>
-                                <p>Walk or teleport after your ball and hit again from wherever it lands. Lose it, and it comes back to its last safe spot.</p>
+                                <p>Walk, jump or teleport after your ball and hit again from wherever it lands. Lose it, and it comes back to its last safe spot.</p>
                             </div>
                         </li>
                         <li>
@@ -142,13 +186,13 @@
             <div class="container">
                 <div class="section__head">
                     <p class="eyebrow">The campaign</p>
-                    <h2 class="display">Six courses. One clock.</h2>
-                    <p class="lede">Start in the glade, then clear each course to unlock the next.</p>
+                    <h2 class="display">Eight courses. One clock.</h2>
+                    <p class="lede">Start with the Introduction, then clear each course to unlock the next. In multiplayer, the host's unlocks open the course for everyone.</p>
                 </div>
 
                 <div class="showcase" data-showcase>
                     <div class="showcase__stage">
-                <article class="showcase__panel" id="course-glade" role="tabpanel" aria-labelledby="tab-glade" data-course="glade">
+                <article class="showcase__panel" id="course-intro" role="tabpanel" aria-labelledby="tab-intro" data-course="intro">
                     <div class="showcase__media">
                         <video muted loop playsinline preload="none" poster="assets/img/course-glade.jpg" width="1280" height="720" aria-label="The dinosaur guide in its golf cap trots up the glade path toward you.">
                             <source src="assets/video/course-glade.mp4" type="video/mp4">
@@ -156,38 +200,38 @@
                     </div>
                     <div class="showcase__info">
                         <span class="showcase__num">Start here</span>
-                        <h3 class="showcase__name">The Glade</h3>
-                        <p>Hatch the golden egg to earn your club, part the hedge, and follow a dinosaur guide to the shrine where the plunger gun waits. Three holes teach you everything.</p>
-                        <ul class="showcase__tags" aria-label="Highlights"><li>3 holes</li><li>Dinosaur guide</li><li>Plunger gun</li></ul>
+                        <h3 class="showcase__name">Introduction</h3>
+                        <p>Hatch the golden egg to earn your club, part the hedge, and follow a dinosaur guide through the glade to the shrine where the plunger gun waits. It teaches you to swing, move and shoot.</p>
+                        <ul class="showcase__tags" aria-label="Highlights"><li>The golden egg</li><li>Dinosaur guide</li><li>Plunger gun</li></ul>
                         <span class="chip">Tutorial</span>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-field" role="tabpanel" aria-labelledby="tab-field" data-course="field">
                     <div class="showcase__media">
-                        <video muted loop playsinline preload="none" poster="assets/img/course-field.jpg" width="1280" height="720" aria-label="Golf Field: the fairway runs beside a river through the forest.">
+                        <video muted loop playsinline preload="none" poster="assets/img/course-field.jpg" width="1280" height="720" aria-label="Mistwood Meadows: the fairway runs beside a river through the forest.">
                             <source src="assets/video/course-field.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="showcase__info">
-                        <span class="showcase__num">Course 01 <span>/ 06</span></span>
-                        <h3 class="showcase__name">Golf Field</h3>
-                        <p>A forest expedition along the river. Ring the gongs to drop the drawbridges, with pterodactyls circling overhead.</p>
+                        <span class="showcase__num">Course 01 <span>/ 08</span></span>
+                        <h3 class="showcase__name">Mistwood Meadows</h3>
+                        <p>A forest expedition along the river. Ring the gongs to lower the drawbridges, with pterodactyls circling overhead.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>River crossings</li><li>Gong drawbridges</li><li>Pterodactyls</li></ul>
-                        <span class="chip">Par 15</span>
+                        <span class="chip">Par 18</span>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-mountain" role="tabpanel" aria-labelledby="tab-mountain" data-course="mountain">
                     <div class="showcase__media">
-                        <video muted loop playsinline preload="none" poster="assets/img/course-mountain.jpg" width="1280" height="720" aria-label="Golf Mountain: a giant stegosaurus stands beyond the trees on a sunny fairway, beside a wooden launch ramp.">
+                        <video muted loop playsinline preload="none" poster="assets/img/course-mountain.jpg" width="1280" height="720" aria-label="Gongwatch Highlands: a giant stegosaurus stands beyond the trees on a sunny fairway, beside a wooden launch ramp.">
                             <source src="assets/video/course-mountain.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="showcase__info">
-                        <span class="showcase__num">Course 02 <span>/ 06</span></span>
-                        <h3 class="showcase__name">Golf Mountain</h3>
-                        <p>Sunny boulder fields high above the lake, and a very large dinosaur on the fairway.</p>
-                        <ul class="showcase__tags" aria-label="Highlights"><li>Giant stegosaurus</li><li>Launch ramp</li><li>Bumpers</li></ul>
-                        <span class="chip">Par 15</span>
+                        <span class="showcase__num">Course 02 <span>/ 08</span></span>
+                        <h3 class="showcase__name">Gongwatch Highlands</h3>
+                        <p>Sunny boulder fields high above the lake, launch pads that fling you across the valley, and a very large dinosaur on the fairway.</p>
+                        <ul class="showcase__tags" aria-label="Highlights"><li>Giant stegosaurus</li><li>Launch pads</li><li>Bumpers</li></ul>
+                        <span class="chip">Par 30</span>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-canyon" role="tabpanel" aria-labelledby="tab-canyon" data-course="canyon">
@@ -197,11 +241,11 @@
                         </video>
                     </div>
                     <div class="showcase__info">
-                        <span class="showcase__num">Course 03 <span>/ 06</span></span>
+                        <span class="showcase__num">Course 03 <span>/ 08</span></span>
                         <h3 class="showcase__name">Sunscar Canyon</h3>
-                        <p>Race through the red sandstone, under the great arch and between the cliffs.</p>
-                        <ul class="showcase__tags" aria-label="Highlights"><li>Sandstone arch</li><li>Canyon walls</li></ul>
-                        <span class="chip">Par 15</span>
+                        <p>Race through the red sandstone, under the great arch, past the cliff dwellings and down to the oasis.</p>
+                        <ul class="showcase__tags" aria-label="Highlights"><li>Sandstone arch</li><li>Cliff dwellings</li><li>Desert oasis</li></ul>
+                        <span class="chip">Par 21</span>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-crystal" role="tabpanel" aria-labelledby="tab-crystal" data-course="crystal">
@@ -211,59 +255,87 @@
                         </video>
                     </div>
                     <div class="showcase__info">
-                        <span class="showcase__num">Course 04 <span>/ 06</span></span>
+                        <span class="showcase__num">Course 04 <span>/ 08</span></span>
                         <h3 class="showcase__name">Crystal Cavern</h3>
                         <p>Five halls deep underground, lit by giant crystals hanging from the roof. The fairway runs along a stone causeway over deep chasms.</p>
                         <ul class="showcase__tags" aria-label="Highlights"><li>Five crystal halls</li><li>Chasm causeway</li><li>Amber bank shot</li></ul>
-                        <span class="chip">Par 15</span>
+                        <span class="chip">Par 26</span>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-volcano" role="tabpanel" aria-labelledby="tab-volcano" data-course="volcano">
                     <div class="showcase__media">
-                        <video muted loop playsinline preload="none" poster="assets/img/course-volcano.jpg" width="1280" height="720" aria-label="Golf Volcano: rivers of lava pour down the volcano beside the track.">
+                        <video muted loop playsinline preload="none" poster="assets/img/course-volcano.jpg" width="1280" height="720" aria-label="Cinderpeak Caldera: a smoke plume glows red above the summit while lava bursts from the slope below.">
                             <source src="assets/video/course-volcano.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="showcase__info">
-                        <span class="showcase__num">Course 05 <span>/ 06</span></span>
-                        <h3 class="showcase__name">Golf Volcano</h3>
-                        <p>Rivers of lava, circling pterodactyls, and gongs to shoot with your plunger.</p>
-                        <ul class="showcase__tags" aria-label="Highlights"><li>Lava rivers</li><li>Gong drawbridges</li><li>Pterodactyls</li></ul>
-                        <span class="chip">Par 22</span>
+                        <span class="showcase__num">Course 05 <span>/ 08</span></span>
+                        <h3 class="showcase__name">Cinderpeak Caldera</h3>
+                        <p>Rivers of lava pour down the volcano and burst from the slopes, while a smoke plume lit by lightning and lava towers over the summit. Shoot the gongs with your plunger to drop the drawbridges, with pterodactyls circling overhead.</p>
+                        <ul class="showcase__tags" aria-label="Highlights"><li>Summit smoke and lightning</li><li>Lava bursts</li><li>Gong drawbridges</li></ul>
+                        <span class="chip">Updated in 1.34 · Par 38</span>
                     </div>
                 </article>
                 <article class="showcase__panel" id="course-reef" role="tabpanel" aria-labelledby="tab-reef" data-course="reef">
                     <div class="showcase__media">
-                        <video muted loop playsinline preload="none" poster="assets/img/course-reef.jpg" width="1280" height="720" aria-label="Sunken Sanctuary: the reef trail winds past the shipwreck toward the giant shell arch.">
+                        <video muted loop playsinline preload="none" poster="assets/img/course-reef.jpg" width="1280" height="720" aria-label="Sunken Sanctuary: the camera glides across the final green toward the flag and the giant pearl shell.">
                             <source src="assets/video/course-reef.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="showcase__info">
-                        <span class="showcase__num">Course 06 <span>/ 06</span></span>
+                        <span class="showcase__num">Course 06 <span>/ 08</span></span>
                         <h3 class="showcase__name">Sunken Sanctuary</h3>
-                        <p>A reef trail on the sea floor, past the shipwreck and through the giant shell arch.</p>
-                        <ul class="showcase__tags" aria-label="Highlights"><li>Shipwreck</li><li>Shell arch</li><li>Swimming raptor</li></ul>
-                        <span class="chip">Par 18</span>
+                        <p>A reef trail on the sea floor: past the shipwreck, through the giant shell arch and along the hyper tubes.</p>
+                        <ul class="showcase__tags" aria-label="Highlights"><li>Shipwreck</li><li>Shell arch</li><li>Hyper tubes</li></ul>
+                        <span class="chip">Par 28</span>
+                    </div>
+                </article>
+                <article class="showcase__panel" id="course-temple" role="tabpanel" aria-labelledby="tab-temple" data-course="temple">
+                    <div class="showcase__media">
+                        <video muted loop playsinline preload="none" poster="assets/img/course-temple.jpg" width="1280" height="720" aria-label="Jade Lantern Temple: cherry trees in blossom line the stone path toward the red pagoda.">
+                            <source src="assets/video/course-temple.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="showcase__info">
+                        <span class="showcase__num">Course 07 <span>/ 08</span></span>
+                        <h3 class="showcase__name">Jade Lantern Temple</h3>
+                        <p>Cherry blossoms, red torii gates and lantern-lit stone paths beneath a towering red pagoda. Mind the raptors in the gardens.</p>
+                        <ul class="showcase__tags" aria-label="Highlights"><li>Cherry blossoms</li><li>Torii gates</li><li>The pagoda</li></ul>
+                        <span class="chip">Par 24</span>
+                    </div>
+                </article>
+                <article class="showcase__panel" id="course-moon" role="tabpanel" aria-labelledby="tab-moon" data-course="moon">
+                    <div class="showcase__media">
+                        <video muted loop playsinline preload="none" poster="assets/img/course-moon.jpg" width="1280" height="720" aria-label="Lunar Links: the lane curves across the grey lunar plain toward a moon base, with the Earth hanging in the black sky.">
+                            <source src="assets/video/course-moon.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="showcase__info">
+                        <span class="showcase__num">Course 08 <span>/ 08</span></span>
+                        <h3 class="showcase__name">Lunar Links</h3>
+                        <p>Race from the launch pad across the rilles and drawbridges, ride a working cliff lift 96 m down, and finish on a green under the Earth.</p>
+                        <ul class="showcase__tags" aria-label="Highlights"><li>96 m cliff lift</li><li>Drawbridges</li><li>Earth overhead</li></ul>
+                        <span class="chip">Par 34</span>
                     </div>
                 </article>
                     </div>
                     <div class="showcase__rail" role="tablist" aria-label="Choose a course">
-                    <button class="showcase__tab" type="button" role="tab" id="tab-glade" aria-controls="course-glade" aria-selected="true">
+                    <button class="showcase__tab" type="button" role="tab" id="tab-intro" aria-controls="course-intro" aria-selected="true">
                         <img src="assets/img/course-glade.jpg" alt="" width="1280" height="720" loading="lazy">
                         <span class="showcase__tab-num">Start</span>
-                        <span class="showcase__tab-name">The Glade</span>
+                        <span class="showcase__tab-name">Introduction</span>
                         <span class="showcase__progress" aria-hidden="true"></span>
                     </button>
                     <button class="showcase__tab" type="button" role="tab" id="tab-field" aria-controls="course-field" aria-selected="false" tabindex="-1">
                         <img src="assets/img/course-field.jpg" alt="" width="1280" height="720" loading="lazy">
                         <span class="showcase__tab-num">01</span>
-                        <span class="showcase__tab-name">Golf Field</span>
+                        <span class="showcase__tab-name">Mistwood Meadows</span>
                         <span class="showcase__progress" aria-hidden="true"></span>
                     </button>
                     <button class="showcase__tab" type="button" role="tab" id="tab-mountain" aria-controls="course-mountain" aria-selected="false" tabindex="-1">
                         <img src="assets/img/course-mountain.jpg" alt="" width="1280" height="720" loading="lazy">
                         <span class="showcase__tab-num">02</span>
-                        <span class="showcase__tab-name">Golf Mountain</span>
+                        <span class="showcase__tab-name">Gongwatch Highlands</span>
                         <span class="showcase__progress" aria-hidden="true"></span>
                     </button>
                     <button class="showcase__tab" type="button" role="tab" id="tab-canyon" aria-controls="course-canyon" aria-selected="false" tabindex="-1">
@@ -281,13 +353,25 @@
                     <button class="showcase__tab" type="button" role="tab" id="tab-volcano" aria-controls="course-volcano" aria-selected="false" tabindex="-1">
                         <img src="assets/img/course-volcano.jpg" alt="" width="1280" height="720" loading="lazy">
                         <span class="showcase__tab-num">05</span>
-                        <span class="showcase__tab-name">Golf Volcano</span>
+                        <span class="showcase__tab-name">Cinderpeak Caldera</span>
                         <span class="showcase__progress" aria-hidden="true"></span>
                     </button>
                     <button class="showcase__tab" type="button" role="tab" id="tab-reef" aria-controls="course-reef" aria-selected="false" tabindex="-1">
                         <img src="assets/img/course-reef.jpg" alt="" width="1280" height="720" loading="lazy">
                         <span class="showcase__tab-num">06</span>
                         <span class="showcase__tab-name">Sunken Sanctuary</span>
+                        <span class="showcase__progress" aria-hidden="true"></span>
+                    </button>
+                    <button class="showcase__tab" type="button" role="tab" id="tab-temple" aria-controls="course-temple" aria-selected="false" tabindex="-1">
+                        <img src="assets/img/course-temple.jpg" alt="" width="1280" height="720" loading="lazy">
+                        <span class="showcase__tab-num">07</span>
+                        <span class="showcase__tab-name">Jade Lantern Temple</span>
+                        <span class="showcase__progress" aria-hidden="true"></span>
+                    </button>
+                    <button class="showcase__tab" type="button" role="tab" id="tab-moon" aria-controls="course-moon" aria-selected="false" tabindex="-1">
+                        <img src="assets/img/course-moon.jpg" alt="" width="1280" height="720" loading="lazy">
+                        <span class="showcase__tab-num">08 · New</span>
+                        <span class="showcase__tab-name">Lunar Links</span>
                         <span class="showcase__progress" aria-hidden="true"></span>
                     </button>
                     </div>
@@ -301,6 +385,7 @@
                 <div class="section__head">
                     <p class="eyebrow">Play your way</p>
                     <h2 class="display">Solo, squad, or showdown</h2>
+                    <p class="lede">No one waits for a turn. Any teammate can hit the ball, even while it's still rolling.</p>
                 </div>
                 <div class="mode-grid">
                     <article class="mode">
@@ -311,12 +396,12 @@
                     <article class="mode mode--accent">
                         <span class="mode__players">2–4 players</span>
                         <h3>Co-op</h3>
-                        <p>One shared ball, one shared clock. Anyone can take the next shot — no waiting your turn.</p>
+                        <p>One shared ball, one shared clock. Anyone can take the next shot, so split up and cover the course.</p>
                     </article>
                     <article class="mode">
-                        <span class="mode__players">2 v 2</span>
-                        <h3>Team race</h3>
-                        <p>Each team gets its own ball. Both race for the same cup, and the first team to sink it wins.</p>
+                        <span class="mode__players">1v1 · 1v2 · 2v2</span>
+                        <h3>Versus</h3>
+                        <p>One ball per team, one cup. Both teams race the same course, and the first to hole out wins.</p>
                     </article>
                 </div>
             </div>
@@ -327,42 +412,98 @@
                 <div class="split__media">
                     <picture>
                         <source srcset="assets/img/feature-dino-tee.webp" type="image/webp">
-                        <img src="assets/img/feature-dino-tee.jpg" alt="A ball on the tee in Golf Mountain, with a dinosaur ahead and the sun over the peaks." width="1400" height="900" loading="lazy">
+                        <img src="assets/img/feature-dino-tee.jpg" alt="A ball on the tee in Gongwatch Highlands, with a dinosaur ahead and the sun over the peaks." width="1400" height="900" loading="lazy">
                     </picture>
                     <picture class="split__inset">
-                        <source srcset="assets/img/feature-pterodactyl.webp" type="image/webp">
-                        <img src="assets/img/feature-pterodactyl.jpg" alt="A pterodactyl over the Golf Volcano trailhead sign and a lava field." width="1400" height="900" loading="lazy">
+                        <source srcset="assets/img/feature-flyer.webp" type="image/webp">
+                        <img src="assets/img/feature-flyer.jpg" alt="A flyer glides over the highland trees, with the giant stegosaurus and the lake behind it." width="1400" height="900" loading="lazy">
                     </picture>
                 </div>
                 <div class="split__copy">
                     <p class="eyebrow">Clubs, plungers &amp; dinosaurs</p>
                     <h2 class="display">The fairway fights back</h2>
                     <ul class="feature-list">
-                        <li><strong>The golden club.</strong> Hatched from an egg in the glade and in your hand for every course after.</li>
+                        <li><strong>The golden club.</strong> Hatched from an egg in the Introduction and in your hand for every course after.</li>
                         <li><strong>The plunger gun.</strong> Draw it from your hip to ring gongs and drive off anything in your way.</li>
-                        <li><strong>Raptors.</strong> They hold the fairway. Push them back before they push you around.</li>
-                        <li><strong>Pterodactyls.</strong> Circling overhead from the forest to the volcano.</li>
+                        <li><strong>Raptors.</strong> They hold the fairways, from the forest to the Moon. Push them back before they push you around.</li>
+                        <li><strong>Winged beasts.</strong> Pterodactyls and stranger flyers circle overhead, and some of them dive.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <section class="section split split--reverse" id="together">
+        <section class="section split split--reverse" id="clubhouses">
             <div class="container split__grid">
                 <div class="split__media">
                     <picture>
-                        <source srcset="assets/img/feature-rooftop.webp" type="image/webp">
-                        <img src="assets/img/feature-rooftop.jpg" alt="The multiplayer city rooftop at night, with a lit skyline and the course leaderboard panel." width="1400" height="900" loading="lazy">
+                        <source srcset="assets/img/feature-city.webp" type="image/webp">
+                        <img src="assets/img/feature-city.jpg" alt="Cityscape Greens: the clubhouse rooftop at night, with the lit city skyline all around." width="1400" height="900" loading="lazy">
+                    </picture>
+                    <picture class="split__inset">
+                        <source srcset="assets/img/feature-valley.webp" type="image/webp">
+                        <img src="assets/img/feature-valley.jpg" alt="Sunrise Valley: the clubhouse terrace above the lake in the golden morning light." width="1400" height="900" loading="lazy">
                     </picture>
                 </div>
                 <div class="split__copy">
                     <p class="eyebrow">Better with friends</p>
-                    <h2 class="display">Meet on the rooftop</h2>
-                    <p class="lede">Hang out with friends on a city rooftop at night or in the grassy field, check the fastest times on the leaderboard, then pick a course and head out together.</p>
+                    <h2 class="display">Meet at the clubhouse</h2>
+                    <p class="lede">Two clubhouses host up to six players with voice chat: Cityscape Greens on a moonlit city rooftop, and Sunrise Valley above a lake at dawn.</p>
                     <ul class="feature-list">
-                        <li><strong>Party up.</strong> Co-op and team races for up to four players.</li>
+                        <li><strong>Long-drive contests.</strong> Every clubhouse has a driving range, with its own world leaderboard for the longest drive.</li>
+                        <li><strong>Pick a course together.</strong> Co-op and Versus races for up to four players. Between courses the party meets on a sky island to see the results and vote on what's next.</li>
+                        <li><strong>Join in a click.</strong> Invite friends, or follow them into their game.</li>
                         <li><strong>Made for all ages.</strong> Kids and grown-ups share the green, with age-appropriate, safety-first multiplayer.</li>
-                        <li><strong>No penalties, no pressure.</strong> A lost ball returns to its last safe spot and the race goes on.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section extras" id="extras">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow">Compete and collect</p>
+                    <h2 class="display">Something to show for it</h2>
+                </div>
+                <div class="extra-grid">
+                    <article class="extra">
+                        <span class="extra__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 12v4M8.5 20h7M10 16h4l.5 4h-5l.5-4Z"/></svg>
+                        </span>
+                        <h3>World leaderboards</h3>
+                        <p>The fastest time on every course and the longest drive on each range, ranked worldwide. You'll hear about it when a friend beats your time.</p>
+                    </article>
+                    <article class="extra">
+                        <span class="extra__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 3h6l-1.5 5h-3L9 3Z"/><path d="m12 11.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3 1-2Z"/></svg>
+                        </span>
+                        <h3>15 achievements</h3>
+                        <p>From Rookie to Legend, plus one secret. Each one adds a title to your name tag.</p>
+                    </article>
+                    <article class="extra">
+                        <span class="extra__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 14c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M2.5 14h19c0 1.4-1.2 2.5-2.6 2.5H5.1A2.6 2.6 0 0 1 2.5 14Z"/><path d="M12 6V4.5"/></svg>
+                        </span>
+                        <h3>The wardrobe</h3>
+                        <p>Seven pieces to wear, from the golf cap and visor to a carry bag and towel, in your own colours.</p>
+                    </article>
+                    <article class="extra">
+                        <span class="extra__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M5 20v-8l-1-7 4.5 3h7L20 5l-1 7v8"/><path d="M5 20h14"/><circle cx="9.5" cy="13" r=".9"/><circle cx="14.5" cy="13" r=".9"/><path d="M11 16h2"/></svg>
+                        </span>
+                        <h3>A cat companion</h3>
+                        <p>Clear Crystal Cavern solo and a cat joins you on the course.</p>
+                    </article>
+                </div>
+
+                <div class="comfort">
+                    <h3 class="comfort__title">Comfortable for everyone</h3>
+                    <ul class="comfort__list" aria-label="Comfort options">
+                        <li>Teleport or smooth movement</li>
+                        <li>Snap or smooth turning</li>
+                        <li>Comfort vignette</li>
+                        <li>Seated mode</li>
+                        <li>Optional teleport blackout</li>
+                        <li>Play standing or sitting</li>
                     </ul>
                 </div>
             </div>
@@ -371,8 +512,8 @@
         <section class="proof">
             <div class="container proof__grid">
                 <div><strong>60,000+</strong><span>installs on Meta Quest</span></div>
-                <div><strong>6</strong><span>courses plus the glade</span></div>
-                <div><strong>1–4</strong><span>players, solo to 2v2</span></div>
+                <div><strong>8</strong><span>courses plus the Introduction</span></div>
+                <div><strong>1–4</strong><span>racers, solo to 2v2</span></div>
                 <div><strong>0</strong><span>stroke penalties</span></div>
             </div>
         </section>
@@ -388,7 +529,7 @@
                     <img src="assets/img/logo-emblem.png" alt="Crazy Golf VR" width="480" height="480" loading="lazy">
                 </picture>
                 <h2 class="display">Ready to race?</h2>
-                <p class="lede">Crazy Golf VR is live on Meta Quest and gets better with every update. Set a time — then make your friends beat it.</p>
+                <p class="lede">Crazy Golf VR is live on Meta Quest and gets better with every update. Set a time, then make your friends beat it.</p>
                 <div class="hero__actions">
                     <a class="btn btn--lime btn--lg" href="https://www.meta.com/en-gb/experiences/crazy-golf-vr/7242557155836637/?require_login=true" target="_blank" rel="noopener noreferrer">Get it on Meta Quest</a>
                     <a class="btn btn--ghost btn--lg" href="mailto:HarshvardhanV98@gmail.com">Contact the developer</a>

@@ -17,6 +17,20 @@
         window.addEventListener('scroll', onScroll, { passive: true });
     }
 
+    // Store offers: each pill shows only between its dates (visitor's local day, inclusive). The first live one wins.
+    const today = new Date();
+    const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+    const offer = [...document.querySelectorAll('[data-offer]')].find((pill) => {
+        const from = pill.dataset.from ? day(pill.dataset.from) : null;
+        const until = pill.dataset.until ? day(pill.dataset.until) : null;
+        if (until) until.setDate(until.getDate() + 1);
+        return (!from || today >= from) && (!until || today < until);
+    });
+    if (offer) {
+        offer.removeAttribute('hidden');
+        document.querySelector('.news-pill[data-course-link]')?.setAttribute('hidden', ''); // one pill at a time
+    }
+
     const video = document.querySelector('[data-hero-video]');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const applyMotion = () => {
@@ -85,8 +99,27 @@
                 sync();
             }, { threshold: 0.3 }).observe(showcase);
         }
+        // Links to a course (#course-moon, the hero's news pill) open that course and stop the rotation.
+        const indexOf = (hash) => panels.findIndex((panel) => '#' + panel.id === hash);
+        const openCourse = (hash, scroll) => {
+            const index = indexOf(hash);
+            if (index < 0) return false;
+            stopAuto();
+            select(index);
+            if (scroll) showcase.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+            return true;
+        };
+        document.querySelectorAll('a[href^="#course-"]').forEach((link) => link.addEventListener('click', (event) => {
+            if (openCourse(link.getAttribute('href'), true)) {
+                event.preventDefault();
+                history.replaceState(null, '', link.getAttribute('href'));
+            }
+        }));
+        window.addEventListener('hashchange', () => openCourse(location.hash, true));
+
         showcase.classList.add('is-live');
-        select(0);
+        if (!openCourse(location.hash, false)) select(0);
+        else requestAnimationFrame(() => showcase.scrollIntoView({ block: 'center' }));
         requestAnimationFrame(() => requestAnimationFrame(() => showcase.classList.add('is-ready')));
     }
 })();
