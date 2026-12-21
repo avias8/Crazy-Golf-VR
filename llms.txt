@@ -1,0 +1,13 @@
+# Crazy Golf VR
+
+> Race the clock. Dodge the dinos. A VR mini-golf game for Meta Quest where time is the score and strokes are unlimited.
+
+Crazy Golf VR is an independent VR mini-golf game for Meta Quest. Eight hand-built courses plus an Introduction: Mistwood Meadows, Gongwatch Highlands, Sunscar Canyon, Crystal Cavern, Cinderpeak Caldera, Sunken Sanctuary, Jade Lantern Temple, and Lunar Links. Modes: solo, co-op for 2-4 players sharing one ball and clock, and Versus (1v1, 1v2, 2v2). Two clubhouses (Cityscape Greens, Sunrise Valley) host up to six players with voice chat. Features dinosaurs, a plunger gun, a cat companion, world leaderboards, and comfort options including teleport/smooth movement and seated mode.
+
+## Links
+- Meta Quest store (free trial available): https://www.meta.com/experiences/7242557155836637/
+- Instagram: https://www.instagram.com/crazygolfvr/
+- Website: https://crazygolfvr.com/
+
+## Current version
+Update 1.34: Cinderpeak Caldera erupts (smoke plume lit by lightning and lava, fresh lava bursts), steadier frame rates on most courses, Cityscape Greens fixes. 60,000+ installs on Meta Quest.
