@@ -17,13 +17,15 @@
         window.addEventListener('scroll', onScroll, { passive: true });
     }
 
-    // Store offers: each pill shows only between its dates (visitor's local day, inclusive). The first live one wins.
+    // Store offers: each pill shows only between its dates (visitor's local day, inclusive;
+    // an end with a time and zone is that exact moment). The first live one wins.
     const today = new Date();
     const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
     const offer = [...document.querySelectorAll('[data-offer]')].find((pill) => {
         const from = pill.dataset.from ? day(pill.dataset.from) : null;
-        const until = pill.dataset.until ? day(pill.dataset.until) : null;
-        if (until) until.setDate(until.getDate() + 1);
+        const exact = pill.dataset.until?.includes('T');
+        const until = exact ? new Date(pill.dataset.until) : pill.dataset.until ? day(pill.dataset.until) : null;
+        if (until && !exact) until.setDate(until.getDate() + 1);
         return (!from || today >= from) && (!until || today < until);
     });
     if (offer) {
